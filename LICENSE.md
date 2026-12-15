@@ -4,14 +4,14 @@ This download holds four programs, each free for **noncommercial** use: personal
 
 | Program | License |
 |---|---|
-| AZYL.studio | PolyForm Noncommercial License 1.0.0 |
+| AZYL.harbor | PolyForm Noncommercial License 1.0.0 |
 | AZYL.inference | PolyForm Noncommercial License 1.0.0 |
 | AZYL.agents | PolyForm Noncommercial License 1.0.0 |
 | AZYL.memory | PolyForm Strict License 1.0.0 |
 
 Under the Noncommercial License you may use, copy and modify a program, and share it, for any noncommercial purpose; commercial use, including commercial use of a modified version, needs a license. Under the Strict License (AZYL.memory) you may use the program for those same noncommercial purposes, but you may not distribute it, change it, or make new works based on it. Both texts are reproduced in full below.
 
-Required Notice: Copyright (c) 2026 Wally Koscielny (https://azyl.ai) (AZYL.studio, AZYL.inference and AZYL.agents)
+Required Notice: Copyright (c) 2026 Wally Koscielny (https://azyl.ai) (AZYL.harbor, AZYL.inference and AZYL.agents)
 
 Required Notice: Copyright (c) 2026 AZYL LLC (https://azyl.ai) (AZYL.memory)
 

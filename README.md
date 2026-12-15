@@ -1,46 +1,48 @@
-# AZYL.studio
+# AZYL.harbor
 
-**Governed agentic AI, local and remote.** One download holds the whole suite: [AZYL.inference](https://azyl.ai/products/inference/) (your local models), [AZYL.agents](https://azyl.ai/products/agents/) (agents that work together, with approvals and an audit trail), [AZYL.memory](https://azyl.ai/products/memory/) (what they remember) and AZYL.studio, the one app that puts them in a single window with one sidebar, one search and **one password**. The programs are small and compiled, their web apps are inside them, and each opens as its own window in the same look as [azyl.ai](https://azyl.ai). There is an Android app for your phone.
+*Formerly AZYL.studio (until 1.2.0). The command `azyl-studio` still works, and the next install moves an older one over.*
 
-![The Today page of AZYL.studio: a sidebar with the five places, a headline "Governed agentic AI, local and remote.", four figures (the model loaded, agents working, what is waiting on you, what is remembered), and a card for each of Agents, Local Models and Memory](docs/today.webp)
+**Governed agentic AI, local and remote.** One download holds the whole suite: [AZYL.inference](https://azyl.ai/products/inference/) (your local models), [AZYL.agents](https://azyl.ai/products/agents/) (agents that work together, with approvals and an audit trail), [AZYL.memory](https://azyl.ai/products/memory/) (what they remember) and AZYL.harbor, the one app that puts them in a single window with one sidebar, one search and **one password**. The programs are small and compiled, their web apps are inside them, and each opens as its own window in the same look as [azyl.ai](https://azyl.ai). There is an Android app for your phone.
 
-More at **[azyl.ai/products/studio](https://azyl.ai/products/studio/)**.
+![The Today page of AZYL.harbor: a sidebar with the five places, a headline "Governed agentic AI, local and remote.", four figures (the model loaded, agents working, what is waiting on you, what is remembered), and a card for each of Agents, Local Models and Memory](docs/today.webp)
+
+More at **[azyl.ai/products/harbor](https://azyl.ai/products/harbor/)**.
 
 ## What it does
 
-![Agents inside AZYL.studio: the Studio sidebar on the left, a room called Release 2.4 readiness in the middle, and the room's state on the right](docs/agents-room.webp)
+![Agents inside AZYL.harbor: the Harbor sidebar on the left, a room called Release 2.4 readiness in the middle, and the room's state on the right](docs/agents-room.webp)
 
 - **One app, five places.** Today, Chat, Agents, Local Models and Memory share one sidebar, with the open place's own lists under it. `Ctrl+Alt+1…5` switch between them. Each screen has its own address, so bookmarks and Back work, and each app stays loaded once opened, so a half-written message or a reply being written is still there when you come back.
 - **One search.** `Ctrl+K` from anywhere searches chats, models, agents' rooms, messages and tickets, and what is remembered, and takes you to the answer.
 - **Today.** What is waiting on you across all three apps (approvals, go-aheads, reviews, questions, memory notes), which agents are working, the model that is loaded, how much is remembered, and a quiet line of readings: disk, memory, video memory. A strip appears above it only when something is off: a disk nearly full, memory running out, something stopped for lack of memory, video memory full, or a graphics card that is busy but held at a low clock.
 - **Chat with a model or an agent.** Chat always opens a new chat. Its list of models has three groups: your local models, remote models (a model an agent reaches by signing in to a plan, such as Grok, ChatGPT or Claude; the sign-in belongs to that agent, so choosing it opens the agent's own chat) and your agents by name.
 
-![A new chat in AZYL.studio with the model list open: Local models, Remote models and Agents](docs/chat-picker.webp)
+![A new chat in AZYL.harbor with the model list open: Local models, Remote models and Agents](docs/chat-picker.webp)
 
 - **Hand a chat to an agent. Make an agent from a model.** A chat becomes a ticket on the task board with its latest messages and a link back; a model becomes an agent in AZYL.agents that answers through AZYL.inference.
 - **Mission control and the memory graph, one click away.** The Overview of Agents and of Local Models link to Mission control, and Memory's to the graph.
-- **Notifications.** A reply that is ready, a question for you, something to review: when you are looking at another window Studio tells you, and the window title counts what is waiting.
+- **Notifications.** A reply that is ready, a question for you, something to review: when you are looking at another window Harbor tells you, and the window title counts what is waiting.
 - **Two apps side by side** on a wide window, with a divider you can drag.
-- **Three looks.** One app (the default), a rail of apps down the side, or a bar along the top: **Settings → Studio looks like**. Dark, light, or the system's.
-- **Light on video memory.** About a third less than the bare pages on a 4K window, so a model can use it instead; `azyl-studio gpu off` draws the window on the processor, with none.
-- **From your phone.** `azyl-studio remote on` publishes Studio privately on your tailnet with Tailscale: only your Tailscale account gets in, then only with your password, and nothing is open to the internet. On a phone the five places become a strip along the top. There is an Android app, and **Settings → On your phone** shows a QR code.
+- **Three looks.** One app (the default), a rail of apps down the side, or a bar along the top: **Settings → Harbor looks like**. Dark, light, or the system's.
+- **Light on video memory.** About a third less than the bare pages on a 4K window, so a model can use it instead; `azyl-harbor gpu off` draws the window on the processor, with none.
+- **From your phone.** `azyl-harbor remote on` publishes Harbor privately on your tailnet with Tailscale: only your Tailscale account gets in, then only with your password, and nothing is open to the internet. On a phone the five places become a strip along the top. There is an Android app, and **Settings → On your phone** shows a QR code.
 
-![AZYL.studio on a phone: Today, the Agents overview and the model list](docs/phones.webp)
+![AZYL.harbor on a phone: Today, the Agents overview and the model list](docs/phones.webp)
 
 ## What is in the download, and how it fits together
 
-Four programs, installed together and started together: **AZYL.studio** (the window and the one address), **AZYL.inference** (models on llama.cpp and other engines, and the chat), **AZYL.agents** (agents, rooms, the task board, approvals) and **AZYL.memory** (what agents and chats remember, with where each memory came from). Studio is a shell in front of the other three: it carries their pages and calls on one address (`/inference/`, `/agents/`, `/memory/`), and each program keeps its own data and still works on its own address too. Studio itself stores nothing but its settings and the password's hash.
+Four programs, installed together and started together: **AZYL.harbor** (the window and the one address), **AZYL.inference** (models on llama.cpp and other engines, and the chat), **AZYL.agents** (agents, rooms, the task board, approvals) and **AZYL.memory** (what agents and chats remember, with where each memory came from). Harbor is a shell in front of the other three: it carries their pages and calls on one address (`/inference/`, `/agents/`, `/memory/`), and each program keeps its own data and still works on its own address too. Harbor itself stores nothing but its settings and the password's hash.
 
-**One password.** On the first screen you choose one password. It opens Studio, AZYL.agents and AZYL.memory, here and on your phone: you sign in once, not once per app. It is kept only as a scrypt hash, in a file that only you can read; `azyl-studio password` in a terminal changes it, and so does Studio's settings.
+**One password.** On the first screen you choose one password. It opens Harbor, AZYL.agents and AZYL.memory, here and on your phone: you sign in once, not once per app. It is kept only as a scrypt hash, in a file that only you can read; `azyl-harbor password` in a terminal changes it, and so does Harbor's settings.
 
 ## Download
 
-From [**Releases**](https://github.com/planetwally/azyl.studio/releases/latest):
+From [**Releases**](https://github.com/planetwally/azyl.harbor/releases/latest):
 
 | File | For |
 |---|---|
-| `azyl-studio-<version>-linux-x86_64.tar.gz` | the whole suite, for Linux on x86_64 with systemd and glibc 2.39 or newer: Fedora 40+, Ubuntu 24.04+, Debian 13+ |
-| `azyl-studio-<version>.apk` | Android 11+ (the app opens your AZYL.studio over Tailscale; the same file is inside the download) |
+| `azyl-harbor-<version>-linux-x86_64.tar.gz` | the whole suite, for Linux on x86_64 with systemd and glibc 2.39 or newer: Fedora 40+, Ubuntu 24.04+, Debian 13+ |
+| `azyl-harbor-<version>.apk` | Android 11+ (the app opens your AZYL.harbor over Tailscale; the same file is inside the download) |
 | `SHA256SUMS` | Checksums for both |
 
 macOS and Windows builds aren't available yet.
@@ -48,24 +50,24 @@ macOS and Windows builds aren't available yet.
 ## Install (Linux)
 
 ```sh
-tar xzf azyl-studio-*-linux-x86_64.tar.gz
-cd azyl-studio-*-linux-x86_64
+tar xzf azyl-harbor-*-linux-x86_64.tar.gz
+cd azyl-harbor-*-linux-x86_64
 ./install.sh --at-login     # or ./install.sh to start it only when you open it
 ```
 
-That puts the four programs in `~/.local/lib`, adds four systemd user services and **AZYL Studio** to your app menu, and gives you the `azyl-studio` command (`azyl-studio` opens it; `status`, `stop all`, `restart all`, `logs`, `password`, `remote on`), `azyl` (a terminal chat) and `azyl-memory`. Open **AZYL Studio**: the first screen asks you to choose your password. It opens in its own window in a Chromium-family browser (Chrome, Vivaldi, Brave, Edge), or in your default browser.
+That puts the four programs in `~/.local/lib`, adds four systemd user services and **AZYL Harbor** to your app menu, and gives you the `azyl-harbor` command (`azyl-harbor` opens it; `status`, `stop all`, `restart all`, `logs`, `password`, `remote on`), `azyl` (a terminal chat) and `azyl-memory`. Open **AZYL Harbor**: the first screen asks you to choose your password. It opens in its own window in a Chromium-family browser (Chrome, Vivaldi, Brave, Edge), or in your default browser.
 
-Everything runs as your user and listens on this computer only (`127.0.0.1`: Studio on 8088, AZYL.agents on 8090, AZYL.inference on 8092, AZYL.memory on 8094); `azyl-studio remote on` publishes Studio, and only Studio, on your tailnet over HTTPS, with Tailscale. The one password stands at Studio's door and at AZYL.agents'; AZYL.inference's and AZYL.memory's own ports answer any user of the computer, as they always have, so on a computer you share with others use them through Studio. `./install.sh --remove` uninstalls the programs and keeps your data. Your models stay where you put them.
+Everything runs as your user and listens on this computer only (`127.0.0.1`: Harbor on 8088, AZYL.agents on 8090, AZYL.inference on 8092, AZYL.memory on 8094); `azyl-harbor remote on` publishes Harbor, and only Harbor, on your tailnet over HTTPS, with Tailscale. The one password stands at Harbor's door and at AZYL.agents'; AZYL.inference's and AZYL.memory's own ports answer any user of the computer, as they always have, so on a computer you share with others use them through Harbor. `./install.sh --remove` uninstalls the programs and keeps your data. Your models stay where you put them.
 
 The download contains no source code: the programs, the installer and launcher, the Android app, the license and the third-party notices.
 
 ## The Android app
 
-Run `azyl-studio remote on` (needs [Tailscale](https://tailscale.com) on the computer and the phone). On your phone, open the address it shows, then **Settings → On your phone → Get the Android app**, and allow the install. Or install the `.apk` from the release directly. The app asks for your Studio's address once (`https://<your computer>.<your tailnet>.ts.net:8088/`) and remembers it; then it asks for your password, once.
+Run `azyl-harbor remote on` (needs [Tailscale](https://tailscale.com) on the computer and the phone). On your phone, open the address it shows, then **Settings → On your phone → Get the Android app**, and allow the install. Or install the `.apk` from the release directly. The app asks for your Harbor's address once (`https://<your computer>.<your tailnet>.ts.net:8088/`) and remembers it; then it asks for your password, once.
 
 ## License
 
-The suite is free for **noncommercial** use: personal use, research, study, hobby projects, and use by charities, schools and public bodies. AZYL.studio, AZYL.inference and AZYL.agents are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md) (you may also modify and share them for those purposes); AZYL.memory is under the PolyForm Strict License 1.0.0 (use only: no distributing or changing it). **Commercial use needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai?subject=AZYL.studio%20commercial%20license).
+The suite is free for **noncommercial** use: personal use, research, study, hobby projects, and use by charities, schools and public bodies. AZYL.harbor, AZYL.inference and AZYL.agents are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md) (you may also modify and share them for those purposes); AZYL.memory is under the PolyForm Strict License 1.0.0 (use only: no distributing or changing it). **Commercial use needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai?subject=AZYL.harbor%20commercial%20license).
 
 The programs include open-source components under their own licenses, and their web apps carry fonts under the SIL Open Font License; see `THIRD-PARTY-NOTICES.txt` in the download.
 
