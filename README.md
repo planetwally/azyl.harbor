@@ -1,8 +1,8 @@
 # AZYL.studio
 
-**Everything you run, in one place.** One app for [AZYL.inference](https://azyl.ai/products/inference/), [AZYL.agents](https://azyl.ai/products/agents/) and [AZYL.memory](https://azyl.ai/products/memory/): your local models, your agents and what they remember, in one window, with one sidebar and one search. It's one small Rust program (about 5 MB) with its web app built in, opened as its own window, in the same look as [azyl.ai](https://azyl.ai). There is an Android app for your phone.
+**Governed agentic AI, local and remote.** One download holds the whole suite: [AZYL.inference](https://azyl.ai/products/inference/) (your local models), [AZYL.agents](https://azyl.ai/products/agents/) (agents that work together, with approvals and an audit trail), [AZYL.memory](https://azyl.ai/products/memory/) (what they remember) and AZYL.studio, the one app that puts them in a single window with one sidebar, one search and **one password**. The programs are small and compiled, their web apps are inside them, and each opens as its own window in the same look as [azyl.ai](https://azyl.ai). There is an Android app for your phone.
 
-![The Today page of AZYL.studio: a sidebar with the five places, a headline "Everything you run, in one place.", four figures (the model loaded, agents working, what is waiting on you, what is remembered), and a card for each of Agents, Local Models and Memory](docs/today.webp)
+![The Today page of AZYL.studio: a sidebar with the five places, a headline "Governed agentic AI, local and remote.", four figures (the model loaded, agents working, what is waiting on you, what is remembered), and a card for each of Agents, Local Models and Memory](docs/today.webp)
 
 More at **[azyl.ai/products/studio](https://azyl.ai/products/studio/)**.
 
@@ -23,15 +23,15 @@ More at **[azyl.ai/products/studio](https://azyl.ai/products/studio/)**.
 - **Two apps side by side** on a wide window, with a divider you can drag.
 - **Three looks.** One app (the default), a rail of apps down the side, or a bar along the top: **Settings → Studio looks like**. Dark, light, or the system's.
 - **Light on video memory.** About a third less than the bare pages on a 4K window, so a model can use it instead; `azyl-studio gpu off` draws the window on the processor, with none.
-- **From your phone.** `azyl-studio remote on` publishes Studio privately on your tailnet with Tailscale: only your Tailscale account gets in, and nothing is open to the internet. On a phone the five places become a strip along the top. There is an Android app, and **Settings → On your phone** shows a QR code.
+- **From your phone.** `azyl-studio remote on` publishes Studio privately on your tailnet with Tailscale: only your Tailscale account gets in, then only with your password, and nothing is open to the internet. On a phone the five places become a strip along the top. There is an Android app, and **Settings → On your phone** shows a QR code.
 
 ![AZYL.studio on a phone: Today, the Agents overview and the model list](docs/phones.webp)
 
-## What it is, and is not
+## What is in the download, and how it fits together
 
-AZYL.studio is a shell, not a rewrite. The three apps stay separate programs with their own data, releases and addresses, and each still works alone; Studio sits in front of them and carries their pages and calls on one address (`/inference/`, `/agents/`, `/memory/`). **It shows the AZYL apps; it does not include them.** AZYL.inference is [its own download](https://github.com/planetwally/azyl.inference/releases/latest); AZYL.agents and AZYL.memory are in early access (see [azyl.ai/products](https://azyl.ai/products/)). An app that isn't installed says so, and the rest carry on.
+Four programs, installed together and started together: **AZYL.studio** (the window and the one address), **AZYL.inference** (models on llama.cpp and other engines, and the chat), **AZYL.agents** (agents, rooms, the task board, approvals) and **AZYL.memory** (what agents and chats remember, with where each memory came from). Studio is a shell in front of the other three: it carries their pages and calls on one address (`/inference/`, `/agents/`, `/memory/`), and each program keeps its own data and still works on its own address too. Studio itself stores nothing but its settings and the password's hash.
 
-Studio stores nothing: no database, no chats, no keys or passwords. Each app keeps its own rules for who may use it (AZYL.agents asks for its password, AZYL.memory sits behind it, AZYL.inference trusts this computer and your Tailscale login), and Studio passes requests on as they came.
+**One password.** On the first screen you choose one password. It opens Studio, AZYL.agents and AZYL.memory, here and on your phone: you sign in once, not once per app. It is kept only as a scrypt hash, in a file that only you can read; `azyl-studio password` in a terminal changes it, and so does Studio's settings.
 
 ## Download
 
@@ -39,8 +39,8 @@ From [**Releases**](https://github.com/planetwally/azyl.studio/releases/latest):
 
 | File | For |
 |---|---|
-| `azyl-studio-<version>-linux-x86_64.tar.gz` | Linux on x86_64 with glibc 2.39 or newer: Fedora 40+, Ubuntu 24.04+, Debian 13+ |
-| `azyl-studio-<version>.apk` | Android 11+ (the app opens your AZYL.studio over Tailscale) |
+| `azyl-studio-<version>-linux-x86_64.tar.gz` | the whole suite, for Linux on x86_64 with systemd and glibc 2.39 or newer: Fedora 40+, Ubuntu 24.04+, Debian 13+ |
+| `azyl-studio-<version>.apk` | Android 11+ (the app opens your AZYL.studio over Tailscale; the same file is inside the download) |
 | `SHA256SUMS` | Checksums for both |
 
 macOS and Windows builds aren't available yet.
@@ -53,20 +53,20 @@ cd azyl-studio-*-linux-x86_64
 ./install.sh --at-login     # or ./install.sh to start it only when you open it
 ```
 
-That adds **AZYL Studio** to your app menu and the `azyl-studio` command (`azyl-studio` opens it, and `azyl-studio start | stop | restart | status | logs` manage the server). It opens in its own window in a Chromium-family browser (Chrome, Vivaldi, Brave, Edge), or in your default browser.
+That puts the four programs in `~/.local/lib`, adds four systemd user services and **AZYL Studio** to your app menu, and gives you the `azyl-studio` command (`azyl-studio` opens it; `status`, `stop all`, `restart all`, `logs`, `password`, `remote on`), `azyl` (a terminal chat) and `azyl-memory`. Open **AZYL Studio**: the first screen asks you to choose your password. It opens in its own window in a Chromium-family browser (Chrome, Vivaldi, Brave, Edge), or in your default browser.
 
-It runs as your user, in a systemd user service, and listens on `127.0.0.1:8088` only; `azyl-studio remote on` publishes it on your tailnet, over HTTPS, with Tailscale. It finds AZYL.inference on port 8092 and AZYL.agents on port 8090. `./install.sh --remove` uninstalls it and keeps its settings, and the apps it shows are never touched.
+Everything runs as your user and listens on this computer only (`127.0.0.1`: Studio on 8088, AZYL.agents on 8090, AZYL.inference on 8092, AZYL.memory on 8094); `azyl-studio remote on` publishes Studio, and only Studio, on your tailnet over HTTPS, with Tailscale. The one password stands at Studio's door and at AZYL.agents'; AZYL.inference's and AZYL.memory's own ports answer any user of the computer, as they always have, so on a computer you share with others use them through Studio. `./install.sh --remove` uninstalls the programs and keeps your data. Your models stay where you put them.
 
-The download contains no source code: the program, the installer and launcher, the Android app, the license and the third-party notices.
+The download contains no source code: the programs, the installer and launcher, the Android app, the license and the third-party notices.
 
 ## The Android app
 
-Run `azyl-studio remote on` (needs [Tailscale](https://tailscale.com) on the computer and the phone). On your phone, open the address it shows, then **Settings → On your phone → Get the Android app**, and allow the install. Or install the `.apk` from the release directly. The app asks for your Studio's address once (`https://<your computer>.<your tailnet>.ts.net:8088/`) and remembers it.
+Run `azyl-studio remote on` (needs [Tailscale](https://tailscale.com) on the computer and the phone). On your phone, open the address it shows, then **Settings → On your phone → Get the Android app**, and allow the install. Or install the `.apk` from the release directly. The app asks for your Studio's address once (`https://<your computer>.<your tailnet>.ts.net:8088/`) and remembers it; then it asks for your password, once.
 
 ## License
 
-AZYL.studio is free for **noncommercial** use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): personal use, research, study, hobby projects, and use by charities, schools and public bodies. You may modify it and share it for those purposes too. **Commercial use, including commercial use of a modified version, needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai?subject=AZYL.studio%20commercial%20license).
+The suite is free for **noncommercial** use: personal use, research, study, hobby projects, and use by charities, schools and public bodies. AZYL.studio, AZYL.inference and AZYL.agents are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md) (you may also modify and share them for those purposes); AZYL.memory is under the PolyForm Strict License 1.0.0 (use only: no distributing or changing it). **Commercial use needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai?subject=AZYL.studio%20commercial%20license).
 
-The program includes open-source components under their own licenses, and its web app carries fonts under the SIL Open Font License; see `THIRD-PARTY-NOTICES.txt` in the download.
+The programs include open-source components under their own licenses, and their web apps carry fonts under the SIL Open Font License; see `THIRD-PARTY-NOTICES.txt` in the download.
 
 Copyright (c) 2026 Wally Koscielny · [azyl.ai](https://azyl.ai)
