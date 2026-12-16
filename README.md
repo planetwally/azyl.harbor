@@ -19,13 +19,14 @@ More at **[azyl.ai/products/harbor](https://azyl.ai/products/harbor/)**.
 
 ![A new chat in AZYL.harbor with the model list open: Local models, Remote models and Agents](docs/chat-picker.webp)
 
+- **The chat has the tools an agent has.** Switch on **Tools** in the message box and a model can run commands in a sandbox (the system read-only, your home folder out of sight, only a workspace of its own writable), keep files in that workspace, search the web, drive a browser or a desktop of its own, draw a page it wrote and look at it, and search your earlier chats. It asks first where that matters: a command only when it could do harm, and anything outside its workspace always. Agents got the page preview the chat already had, so the two kits are the same.
 - **Hand a chat to an agent. Make an agent from a model.** A chat becomes a ticket on the task board with its latest messages and a link back; a model becomes an agent in AZYL.agents that answers through AZYL.inference.
 - **Mission control and the memory graph, one click away.** The Overview of Agents and of Local Models link to Mission control, and Memory's to the graph.
 - **Notifications.** A reply that is ready, a question for you, something to review: when you are looking at another window Harbor tells you, and the window title counts what is waiting.
 - **Two apps side by side** on a wide window, with a divider you can drag.
 - **Three looks.** One app (the default), a rail of apps down the side, or a bar along the top: **Settings → Harbor looks like**. Dark, light, or the system's.
 - **Light on video memory.** About a third less than the bare pages on a 4K window, so a model can use it instead; `azyl-harbor gpu off` draws the window on the processor, with none.
-- **From your phone.** `azyl-harbor remote on` publishes Harbor privately on your tailnet with Tailscale: only your Tailscale account gets in, then only with your password, and nothing is open to the internet. On a phone the five places become a strip along the top. There is an Android app, and **Settings → On your phone** shows a QR code.
+- **From your phone.** `azyl-harbor remote on` publishes Harbor privately on your tailnet with Tailscale: only your Tailscale account gets in, then only with your password, and nothing is open to the internet. On a phone the five places, with their names, are one bar along the bottom where a thumb reaches, with the pages of the open place (an agent's Inbox and Board, Local Models' Engine and Requests, Memory's Claims and Review) in a row above it. There is an Android app, and **Settings → On your phone** shows a QR code.
 
 ![AZYL.harbor on a phone: Today, the Agents overview and the model list](docs/phones.webp)
 
