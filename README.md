@@ -68,7 +68,9 @@ Run `azyl-harbor remote on` (needs [Tailscale](https://tailscale.com) on the com
 
 ## License
 
-The suite is free for **noncommercial** use: personal use, research, study, hobby projects, and use by charities, schools and public bodies. AZYL.harbor, AZYL.inference and AZYL.agents are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md) (you may also modify and share them for those purposes); AZYL.memory is under the PolyForm Strict License 1.0.0 (use only: no distributing or changing it). **Commercial use needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai?subject=AZYL.harbor%20commercial%20license).
+The suite is free for **noncommercial** use: personal use, research, study, hobby projects, and use by charities, schools and public bodies. All four programs are under the [PolyForm Strict License 1.0.0](LICENSE.md). **Commercial use, and distributing them, changing them or building on them for any purpose, needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai?subject=AZYL.harbor%20commercial%20license).
+
+Downloads up to version 1.3.0 came with the PolyForm Noncommercial License 1.0.0 for AZYL.harbor, AZYL.inference and AZYL.agents; those copies keep it.
 
 The programs include open-source components under their own licenses, and their web apps carry fonts under the SIL Open Font License; see `THIRD-PARTY-NOTICES.txt` in the download.
 
